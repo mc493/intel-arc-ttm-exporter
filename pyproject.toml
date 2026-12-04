@@ -1,0 +1,77 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "intel-arc-ttm-exporter"
+version = "0.1.0"
+description = "Zero-dependency Linux Prometheus exporter for Intel Arc (i915) discrete GPUs: kernel TTM local0 VRAM, Small-BAR / ReBAR aperture residency, per-engine hardware busy percentages, RC6-adjusted effective clocks, continuous rolling power, and per-client fdinfo VRAM attribution"
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.10"
+authors = [
+    { name = "mc493" },
+]
+keywords = [
+    "intel-arc",
+    "prometheus",
+    "prometheus-exporter",
+    "grafana",
+    "i915",
+    "drm",
+    "ttm",
+    "gpu-monitoring",
+    "small-bar",
+    "rebar",
+    "vram",
+    "linux",
+    "homelab",
+    "ollama",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Information Technology",
+    "Intended Audience :: System Administrators",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: POSIX :: Linux",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: System :: Hardware",
+    "Topic :: System :: Monitoring",
+    "Topic :: System :: Systems Administration",
+]
+dependencies = []
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "ruff>=0.6",
+]
+
+[project.scripts]
+intel-arc-ttm-exporter = "intel_arc_ttm_exporter.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/mc493/intel-arc-ttm-exporter"
+Repository = "https://github.com/mc493/intel-arc-ttm-exporter"
+Issues = "https://github.com/mc493/intel-arc-ttm-exporter/issues"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra -v"
+
+[tool.ruff]
+line-length = 120
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "B", "S"]
+ignore = ["S101"]

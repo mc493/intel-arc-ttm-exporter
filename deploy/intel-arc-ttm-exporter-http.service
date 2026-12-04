@@ -1,0 +1,27 @@
+[Unit]
+Description=Intel Arc (i915) Kernel TTM VRAM and Engine Prometheus HTTP Exporter
+After=network-online.target local-fs.target
+Wants=network-online.target
+Documentation=https://github.com/mc493/intel-arc-ttm-exporter
+
+[Service]
+Type=simple
+# Reading /sys/kernel/debug/dri/*/i915_* and /proc/<tgid>/fdinfo/* requires
+# either root or a dedicated service account with debugfs read access plus
+# CAP_DAC_READ_SEARCH and CAP_SYS_PTRACE.
+User=root
+ExecStart=/usr/local/bin/intel-arc-ttm-exporter --listen 127.0.0.1:9835 --interval 5.0
+Restart=always
+RestartSec=3
+Nice=5
+
+# Filesystem and privilege hardening
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+RestrictAddressFamilies=AF_INET AF_INET6
+CapabilityBoundingSet=CAP_DAC_READ_SEARCH CAP_SYS_PTRACE
+
+[Install]
+WantedBy=multi-user.target

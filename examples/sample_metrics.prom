@@ -1,0 +1,67 @@
+# HELP intel_gpu_temperature GPU die temperature in degrees Celsius
+# TYPE intel_gpu_temperature gauge
+intel_gpu_temperature{gpu="0"} 52.0
+# HELP intel_gpu_frequency_mhz RC6-adjusted effective GPU clock frequency in MHz
+# TYPE intel_gpu_frequency_mhz gauge
+intel_gpu_frequency_mhz{gpu="0"} 1140
+# HELP intel_gpu_requested_frequency_mhz GuC SLPC latched P-state clock frequency in MHz
+# TYPE intel_gpu_requested_frequency_mhz gauge
+intel_gpu_requested_frequency_mhz{gpu="0"} 2400
+# HELP intel_gpu_fan_speed_rpm GPU cooling fan speed in RPM
+# TYPE intel_gpu_fan_speed_rpm gauge
+intel_gpu_fan_speed_rpm{gpu="0"} 1050
+# HELP intel_gpu_power_watts Continuous rolling average GPU board power in Watts
+# TYPE intel_gpu_power_watts gauge
+intel_gpu_power_watts{gpu="0"} 41.25
+# HELP intel_gpu_energy_joules_total Monotonic GPU energy counter in Joules
+# TYPE intel_gpu_energy_joules_total counter
+intel_gpu_energy_joules_total{gpu="0"} 1245678.900
+# HELP intel_gpu_utilization_percent Overall GPU compute and render engine busy percentage
+# TYPE intel_gpu_utilization_percent gauge
+intel_gpu_utilization_percent{gpu="0"} 47.50
+# HELP intel_gpu_engine_busy_percent Per-engine hardware command streamer busy percentage
+# TYPE intel_gpu_engine_busy_percent gauge
+intel_gpu_engine_busy_percent{gpu="0",engine="render_3d"} 41.20
+intel_gpu_engine_busy_percent{gpu="0",engine="compute"} 6.30
+intel_gpu_engine_busy_percent{gpu="0",engine="dma_copy"} 4.10
+intel_gpu_engine_busy_percent{gpu="0",engine="media"} 0.00
+# HELP intel_gpu_rc6_sleep_percent Hardware RC6 deep power-gate residency percentage
+# TYPE intel_gpu_rc6_sleep_percent gauge
+intel_gpu_rc6_sleep_percent{gpu="0"} 52.50
+# HELP intel_gpu_gt_awake_percent Active silicon awake percentage (100 - RC6)
+# TYPE intel_gpu_gt_awake_percent gauge
+intel_gpu_gt_awake_percent{gpu="0"} 47.50
+# HELP intel_gpu_vram_total_bytes Total DEVICE_LOCAL GDDR6 memory (local0) in bytes
+# TYPE intel_gpu_vram_total_bytes gauge
+intel_gpu_vram_total_bytes{gpu="0"} 8589934592
+# HELP intel_gpu_vram_used_bytes Active DEVICE_LOCAL GDDR6 memory (local0) used in bytes
+# TYPE intel_gpu_vram_used_bytes gauge
+intel_gpu_vram_used_bytes{gpu="0"} 3489660928
+# HELP intel_gpu_vram_free_bytes Free DEVICE_LOCAL GDDR6 memory (local0) in bytes
+# TYPE intel_gpu_vram_free_bytes gauge
+intel_gpu_vram_free_bytes{gpu="0"} 5100273664
+# HELP intel_gpu_vram_utilization_percent Percentage of local0 discrete VRAM currently allocated
+# TYPE intel_gpu_vram_utilization_percent gauge
+intel_gpu_vram_utilization_percent{gpu="0"} 40.62
+# HELP intel_gpu_bar_total_bytes Total PCIe BAR2 CPU-visible aperture size in bytes
+# TYPE intel_gpu_bar_total_bytes gauge
+intel_gpu_bar_total_bytes{gpu="0"} 268435456
+# HELP intel_gpu_bar_used_bytes Used PCIe BAR2 CPU-visible aperture in bytes
+# TYPE intel_gpu_bar_used_bytes gauge
+intel_gpu_bar_used_bytes{gpu="0"} 75497472
+# HELP intel_gpu_bar_utilization_percent Percentage of PCIe BAR2 CPU-visible aperture used
+# TYPE intel_gpu_bar_utilization_percent gauge
+intel_gpu_bar_utilization_percent{gpu="0"} 28.12
+# HELP intel_gpu_dma_staging_bytes Host TTM system0 shrinkable DMA staging pool in bytes
+# TYPE intel_gpu_dma_staging_bytes gauge
+intel_gpu_dma_staging_bytes{gpu="0"} 536870912
+# HELP intel_gpu_client_vram_bytes Per-workload resident local0 VRAM in bytes
+# TYPE intel_gpu_client_vram_bytes gauge
+intel_gpu_client_vram_bytes{gpu="0",client="ollama"} 3221225472
+intel_gpu_client_vram_bytes{gpu="0",client="openvino"} 268435456
+# HELP intel_gpu_throttled Hardware GT throttle status bit (1 when power or thermal throttling is active)
+# TYPE intel_gpu_throttled gauge
+intel_gpu_throttled{gpu="0"} 0
+# HELP intel_gpu_debugfs_available Whether i915 debugfs telemetry was readable during this scrape (1=yes, 0=no)
+# TYPE intel_gpu_debugfs_available gauge
+intel_gpu_debugfs_available{gpu="0"} 1

@@ -1,0 +1,47 @@
+groups:
+  - name: intel_arc_ttm_alerts
+    rules:
+      - alert: IntelArcSmallBarPressure
+        expr: intel_gpu_bar_utilization_percent > 85 and intel_gpu_bar_total_bytes <= 268435456
+        for: 2m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Intel Arc Small-BAR aperture pressure on {{ $labels.instance }} (gpu={{ $labels.gpu }})"
+          description: "CPU-visible PCIe BAR2 aperture utilization exceeded 85% ({{ $value | printf \"%.1f\" }}%). Verify Vulkan DMA staging (GGML_VK_DISABLE_HOST_VISIBLE_VIDMEM=1) or enable Resizable BAR in BIOS."
+
+      - alert: IntelArcVramHigh
+        expr: intel_gpu_vram_utilization_percent > 92
+        for: 3m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Intel Arc local0 GDDR6 VRAM near saturation on {{ $labels.instance }} (gpu={{ $labels.gpu }})"
+          description: "Discrete local0 VRAM utilization is {{ $value | printf \"%.1f\" }}%."
+
+      - alert: IntelArcThermalHigh
+        expr: intel_gpu_temperature > 82
+        for: 2m
+        labels:
+          severity: critical
+        annotations:
+          summary: "Intel Arc GPU die temperature elevated on {{ $labels.instance }} (gpu={{ $labels.gpu }})"
+          description: "Die temperature reached {{ $value | printf \"%.1f\" }} C."
+
+      - alert: IntelArcThrottlingActive
+        expr: intel_gpu_throttled == 1
+        for: 1m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Intel Arc hardware GT throttling active on {{ $labels.instance }} (gpu={{ $labels.gpu }})"
+          description: "Hardware throttle_reason_status bit remained asserted for over 1 minute."
+
+      - alert: IntelArcDebugfsUnavailable
+        expr: intel_gpu_debugfs_available == 0
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Intel Arc debugfs telemetry unavailable on {{ $labels.instance }} (gpu={{ $labels.gpu }})"
+          description: "Exporter could not read /sys/kernel/debug/dri/<idx>/i915_gem_objects. Check debugfs mount and service capabilities."
